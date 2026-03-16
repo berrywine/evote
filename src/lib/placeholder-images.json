@@ -33,8 +33,8 @@
     {
       "id": "candidate-2",
       "description": "Candidate ADMP",
-      "imageUrl": "https://picsum.photos/seed/person2/200/200",
-      "imageHint": "indian politician"
+      "imageUrl": "/image.png",
+      "imageHint": "candidate image"
     },
     {
       "id": "candidate-3",
