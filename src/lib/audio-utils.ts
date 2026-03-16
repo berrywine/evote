@@ -1,4 +1,3 @@
-
 'use client';
 
 export const playBeep = () => {
@@ -13,12 +12,16 @@ export const playBeep = () => {
     gainNode.connect(audioCtx.destination);
 
     oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(880, audioCtx.currentTime); // A5 note
-    gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+    // Classic EVM beep frequency (approx 1000Hz - 1200Hz)
+    oscillator.frequency.setValueAtTime(1000, audioCtx.currentTime); 
+    
+    gainNode.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    // Longer decay for a "slight long" beep
+    const duration = 1.5; 
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
 
     oscillator.start();
-    oscillator.stop(audioCtx.currentTime + 0.5);
+    oscillator.stop(audioCtx.currentTime + duration);
   } catch (e) {
     console.error('Failed to play beep:', e);
   }
