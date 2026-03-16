@@ -23,6 +23,36 @@
       "description": "Symbol representing equality and justice for Vetri tamilar kazhagam",
       "imageUrl": "https://picsum.photos/seed/justice-balance/400/400",
       "imageHint": "justice balance"
+    },
+    {
+      "id": "candidate-1",
+      "description": "Candidate DMP",
+      "imageUrl": "https://picsum.photos/seed/person1/200/200",
+      "imageHint": "indian politician"
+    },
+    {
+      "id": "candidate-2",
+      "description": "Candidate ADMP",
+      "imageUrl": "https://picsum.photos/seed/person2/200/200",
+      "imageHint": "indian politician"
+    },
+    {
+      "id": "candidate-3",
+      "description": "Candidate TDM",
+      "imageUrl": "https://picsum.photos/seed/person3/200/200",
+      "imageHint": "indian politician"
+    },
+    {
+      "id": "candidate-4",
+      "description": "Candidate VTK",
+      "imageUrl": "https://picsum.photos/seed/person4/200/200",
+      "imageHint": "indian politician"
+    },
+    {
+      "id": "nota-symbol",
+      "description": "None of the Above symbol",
+      "imageUrl": "https://picsum.photos/seed/cross-mark/400/400",
+      "imageHint": "cross mark"
     }
   ]
 }

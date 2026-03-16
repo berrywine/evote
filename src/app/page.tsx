@@ -1,10 +1,9 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import { PartyCard } from '@/components/evm/PartyCard';
 import { playBeep } from '@/lib/audio-utils';
-import { saveVote, hasVotedInSession, resetSession } from '@/lib/vote-store';
+import { saveVote, hasVotedInSession, resetSession, getVotedPartyName } from '@/lib/vote-store';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ShieldCheck, Cpu, LayoutDashboard, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
@@ -12,27 +11,54 @@ import { Button } from '@/components/ui/button';
 import { v4 as uuidv4 } from 'uuid';
 
 const PARTIES = [
-  { id: '1', name: 'DMP – Dravidian Movement Party', symbol: PlaceHolderImages[0].imageUrl },
-  { id: '2', name: 'ADMP - Anna Dravidian Movement Party', symbol: PlaceHolderImages[1].imageUrl },
-  { id: '3', name: 'TDM - Tamizh Desiya mandram', symbol: PlaceHolderImages[2].imageUrl },
-  { id: '4', name: 'VTK - Vetri tamilar kazhagam', symbol: PlaceHolderImages[3].imageUrl },
+  { 
+    id: '1', 
+    name: 'DMP – Dravidian Movement Party', 
+    symbol: PlaceHolderImages[0].imageUrl,
+    candidateImage: PlaceHolderImages[4].imageUrl 
+  },
+  { 
+    id: '2', 
+    name: 'ADMP - Anna Dravidian Movement Party', 
+    symbol: PlaceHolderImages[1].imageUrl,
+    candidateImage: PlaceHolderImages[5].imageUrl 
+  },
+  { 
+    id: '3', 
+    name: 'TDM - Tamizh Desiya mandram', 
+    symbol: PlaceHolderImages[2].imageUrl,
+    candidateImage: PlaceHolderImages[6].imageUrl 
+  },
+  { 
+    id: '4', 
+    name: 'VTK - Vetri tamilar kazhagam', 
+    symbol: PlaceHolderImages[3].imageUrl,
+    candidateImage: PlaceHolderImages[7].imageUrl 
+  },
+  { 
+    id: '5', 
+    name: 'None of the Above', 
+    symbol: PlaceHolderImages[8].imageUrl,
+    candidateImage: undefined 
+  },
 ];
 
 export default function VotingConsole() {
   const [displayMessage, setDisplayMessage] = useState('Please select a party to vote');
-  const [voted, setVoted] = useState(false);
+  const [votedParty, setVotedParty] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {
-    setVoted(hasVotedInSession());
-    setIsReady(true);
-    if (hasVotedInSession()) {
+    const sessionVoted = hasVotedInSession();
+    if (sessionVoted) {
+      setVotedParty(getVotedPartyName());
       setDisplayMessage('VOTING COMPLETED. THANK YOU.');
     }
+    setIsReady(true);
   }, []);
 
   const handleVote = (partyName: string) => {
-    if (voted) return;
+    if (votedParty) return;
 
     playBeep();
     const voteId = uuidv4();
@@ -43,7 +69,7 @@ export default function VotingConsole() {
     };
 
     saveVote(vote);
-    setVoted(true);
+    setVotedParty(partyName);
     setDisplayMessage(`YOU VOTED FOR ${partyName.toUpperCase()}`);
     
     setTimeout(() => {
@@ -53,7 +79,7 @@ export default function VotingConsole() {
 
   const handleResetSession = () => {
     resetSession();
-    setVoted(false);
+    setVotedParty(null);
     setDisplayMessage('Please select a party to vote');
   };
 
@@ -73,7 +99,7 @@ export default function VotingConsole() {
             </h1>
           </div>
           <div className="flex gap-2">
-            {voted && (
+            {votedParty && (
               <Button 
                 variant="outline" 
                 size="sm" 
@@ -121,13 +147,15 @@ export default function VotingConsole() {
               key={party.id}
               name={party.name}
               symbol={party.symbol}
-              disabled={voted}
+              candidateImage={party.candidateImage}
+              disabled={!!votedParty}
+              isVotedFor={votedParty === party.name}
               onVote={() => handleVote(party.name)}
             />
           ))}
         </div>
 
-        {voted && (
+        {votedParty && (
           <div className="mt-8 flex flex-col items-center gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
             <div className="p-4 bg-primary/10 border border-primary/20 rounded-xl text-center max-w-md">
               <p className="text-sm font-medium text-primary">
@@ -147,7 +175,7 @@ export default function VotingConsole() {
         )}
 
         {/* Security Banner */}
-        {!voted && (
+        {!votedParty && (
           <div className="mt-16 bg-muted/30 border border-border/50 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
             <div className="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 shrink-0">
               <ShieldCheck className="w-6 h-6" />

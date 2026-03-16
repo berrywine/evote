@@ -25,7 +25,8 @@ const PARTIES = [
   'DMP – Dravidian Movement Party', 
   'ADMP - Anna Dravidian Movement Party', 
   'TDM - Tamizh Desiya mandram', 
-  'VTK - Vetri tamilar kazhagam'
+  'VTK - Vetri tamilar kazhagam',
+  'None of the Above'
 ];
 
 export default function AdminDashboard() {
