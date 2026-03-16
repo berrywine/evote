@@ -26,27 +26,27 @@
     },
     {
       "id": "candidate-1",
-      "description": "Candidate DMP",
-      "imageUrl": "https://picsum.photos/seed/person1/200/200",
-      "imageHint": "indian politician"
+      "description": "Candidate portrait for DMP",
+      "imageUrl": "https://picsum.photos/seed/portrait-dmp/200/200",
+      "imageHint": "person portrait"
     },
     {
       "id": "candidate-2",
-      "description": "Candidate ADMP",
+      "description": "Official candidate image for ADMP",
       "imageUrl": "/image.png",
       "imageHint": "candidate image"
     },
     {
       "id": "candidate-3",
-      "description": "Candidate TDM",
-      "imageUrl": "https://picsum.photos/seed/person3/200/200",
-      "imageHint": "indian politician"
+      "description": "Candidate portrait for TDM",
+      "imageUrl": "https://picsum.photos/seed/portrait-tdm/200/200",
+      "imageHint": "person portrait"
     },
     {
       "id": "candidate-4",
-      "description": "Candidate VTK",
-      "imageUrl": "https://picsum.photos/seed/person4/200/200",
-      "imageHint": "indian politician"
+      "description": "Candidate portrait for VTK",
+      "imageUrl": "https://picsum.photos/seed/portrait-vtk/200/200",
+      "imageHint": "person portrait"
     },
     {
       "id": "nota-symbol",
