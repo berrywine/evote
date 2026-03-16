@@ -210,12 +210,6 @@ export default function VotingConsole() {
           </div>
         )}
       </main>
-
-      <footer className="py-8 border-t border-border mt-12 bg-card/20 text-center">
-        <p className="text-muted-foreground text-sm">
-          &copy; {new Date().getFullYear()} E-Vote Console. College Project Simulation.
-        </p>
-      </footer>
     </div>
   );
 }
