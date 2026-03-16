@@ -5,7 +5,7 @@ import { PartyCard } from '@/components/evm/PartyCard';
 import { playBeep } from '@/lib/audio-utils';
 import { saveVote, hasVotedInSession, resetSession, getVotedPartyName } from '@/lib/vote-store';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ShieldCheck, Cpu, LayoutDashboard, RefreshCw } from 'lucide-react';
+import { ShieldCheck, Cpu, LayoutDashboard, RefreshCw, CheckCircle2 } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { v4 as uuidv4 } from 'uuid';
@@ -47,6 +47,7 @@ export default function VotingConsole() {
   const [displayMessage, setDisplayMessage] = useState('Please select a party to vote');
   const [votedParty, setVotedParty] = useState<string | null>(null);
   const [isReady, setIsReady] = useState(false);
+  const [showConfirmPopup, setShowConfirmPopup] = useState(false);
 
   useEffect(() => {
     const sessionVoted = hasVotedInSession();
@@ -71,7 +72,13 @@ export default function VotingConsole() {
     saveVote(vote);
     setVotedParty(partyName);
     setDisplayMessage(`YOU VOTED FOR ${partyName.toUpperCase()}`);
+    setShowConfirmPopup(true);
     
+    // Hide popup after 5 seconds
+    setTimeout(() => {
+      setShowConfirmPopup(false);
+    }, 5000);
+
     setTimeout(() => {
       setDisplayMessage('THANK YOU FOR VOTING. SESSION CLOSED.');
     }, 3000);
@@ -80,13 +87,35 @@ export default function VotingConsole() {
   const handleResetSession = () => {
     resetSession();
     setVotedParty(null);
+    setShowConfirmPopup(false);
     setDisplayMessage('Please select a party to vote');
   };
 
   if (!isReady) return null;
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col font-headline">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-headline relative overflow-x-hidden">
+      {/* Vote Confirmation Popup Overlay */}
+      {showConfirmPopup && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm animate-in fade-in duration-300">
+          <div className="bg-card border-4 border-primary p-12 rounded-3xl shadow-[0_0_50px_rgba(var(--primary),0.3)] max-w-lg w-full text-center space-y-8 animate-in zoom-in-95 duration-300">
+            <div className="flex justify-center">
+              <div className="w-24 h-24 bg-green-500/20 rounded-full flex items-center justify-center text-green-500 border-2 border-green-500/30">
+                <CheckCircle2 className="w-16 h-16" />
+              </div>
+            </div>
+            <div className="space-y-4">
+              <h3 className="text-4xl font-black tracking-tighter text-primary">VOTE RECORDED</h3>
+              <div className="p-6 bg-muted rounded-2xl border border-border">
+                <p className="text-sm font-bold text-muted-foreground uppercase tracking-widest mb-2">You Voted For</p>
+                <p className="text-2xl font-extrabold text-foreground">{votedParty}</p>
+              </div>
+            </div>
+            <p className="text-muted-foreground font-body">This message will close automatically...</p>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-md sticky top-0 z-10 shadow-sm">
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
