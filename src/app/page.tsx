@@ -151,9 +151,6 @@ export default function VotingConsole() {
 
       <main className="container mx-auto px-4 py-8 flex-grow max-w-4xl">
         <div className="mb-12 text-center space-y-4">
-          <h2 className="text-3xl md:text-5xl font-extrabold tracking-tighter">
-            Digital Electronic Voting Machine
-          </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-body">
             Secure, anonymous, and instant election management. Your vote is your power.
           </p>
