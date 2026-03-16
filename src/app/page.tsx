@@ -150,12 +150,6 @@ export default function VotingConsole() {
       </header>
 
       <main className="container mx-auto px-4 py-8 flex-grow max-w-4xl">
-        <div className="mb-12 text-center space-y-4">
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto font-body">
-            Secure, anonymous, and instant election management. Your vote is your power.
-          </p>
-        </div>
-
         {/* Display Panel */}
         <div className="mb-12 relative group">
           <div className="absolute -inset-1 bg-gradient-to-r from-primary/30 to-secondary/30 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
