@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "party-symbol-1",
-      "description": "Vibrant red and orange sunrise over the sea representing the Dravidian Movement Party",
-      "imageUrl": "https://picsum.photos/seed/dmp-red-sunrise/400/300",
-      "imageHint": "red sunrise"
+      "description": "A vibrant and majestic rising sun over a calm ocean horizon, symbolizing a new dawn.",
+      "imageUrl": "https://picsum.photos/seed/rising-sun-ocean/400/300",
+      "imageHint": "rising sun"
     },
     {
       "id": "party-symbol-2",
