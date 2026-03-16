@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -13,14 +12,21 @@ import {
   History, 
   TrendingUp, 
   ArrowLeft,
-  RefreshCw
+  RefreshCw,
+  ShieldCheck,
+  AlertCircle
 } from 'lucide-react';
 import Link from 'next/link';
 import { adminVoteDataGenerator } from '@/ai/flows/admin-vote-data-generator';
 import { toast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
 
-const PARTIES = ['Democratic League', 'Progressive Alliance', 'Conservative Union', 'Independent Voice'];
+const PARTIES = [
+  'DMP – Dravidian Movement Party', 
+  'ADMP - Anna Dravidian Movement Party', 
+  'TDM - Tamizh Desiya mandram', 
+  'VTK - Vetri tamilar kazhagam'
+];
 
 export default function AdminDashboard() {
   const [votes, setVotes] = useState<Vote[]>([]);
@@ -136,7 +142,7 @@ export default function AdminDashboard() {
             <CardContent>
               <div className="flex items-center gap-2 text-xs text-muted-foreground font-body">
                 <TrendingUp className="w-3 h-3 text-green-500" />
-                Live updating via Firestore
+                Live updating via local storage
               </div>
             </CardContent>
           </Card>
@@ -207,7 +213,7 @@ export default function AdminDashboard() {
                     </span>
                     <div>
                       <h4 className="font-bold text-lg">{item.partyName}</h4>
-                      <p className="text-xs text-muted-foreground font-body">Candidate Name: TBD</p>
+                      <p className="text-xs text-muted-foreground font-body">Official Candidate</p>
                     </div>
                   </div>
                   <div className="text-right">

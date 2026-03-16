@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -6,16 +5,16 @@ import { PartyCard } from '@/components/evm/PartyCard';
 import { playBeep } from '@/lib/audio-utils';
 import { saveVote, hasVotedInSession } from '@/lib/vote-store';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ShieldCheck, Cpu, AlertCircle, LayoutDashboard } from 'lucide-react';
+import { ShieldCheck, Cpu, LayoutDashboard } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { v4 as uuidv4 } from 'uuid';
 
 const PARTIES = [
-  { id: '1', name: 'Democratic League', symbol: PlaceHolderImages[0].imageUrl },
-  { id: '2', name: 'Progressive Alliance', symbol: PlaceHolderImages[1].imageUrl },
-  { id: '3', name: 'Conservative Union', symbol: PlaceHolderImages[2].imageUrl },
-  { id: '4', name: 'Independent Voice', symbol: PlaceHolderImages[3].imageUrl },
+  { id: '1', name: 'DMP – Dravidian Movement Party', symbol: PlaceHolderImages[0].imageUrl },
+  { id: '2', name: 'ADMP - Anna Dravidian Movement Party', symbol: PlaceHolderImages[1].imageUrl },
+  { id: '3', name: 'TDM - Tamizh Desiya mandram', symbol: PlaceHolderImages[2].imageUrl },
+  { id: '4', name: 'VTK - Vetri tamilar kazhagam', symbol: PlaceHolderImages[3].imageUrl },
 ];
 
 export default function VotingConsole() {

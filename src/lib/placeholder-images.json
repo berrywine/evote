@@ -2,27 +2,27 @@
   "placeholderImages": [
     {
       "id": "party-symbol-1",
-      "description": "Abstract geometric shape representing a political party symbol",
-      "imageUrl": "https://picsum.photos/seed/p1/200/200",
-      "imageHint": "abstract symbol"
+      "description": "Rising sun symbol representing the Dravidian Movement Party",
+      "imageUrl": "https://picsum.photos/seed/sunrise/200/200",
+      "imageHint": "sunrise symbol"
     },
     {
       "id": "party-symbol-2",
-      "description": "Stylized leaf icon for a green party",
-      "imageUrl": "https://picsum.photos/seed/p2/200/200",
-      "imageHint": "leaf icon"
+      "description": "Two leaves symbol representing the Anna Dravidian Movement Party",
+      "imageUrl": "https://picsum.photos/seed/leaves/200/200",
+      "imageHint": "leaves icon"
     },
     {
       "id": "party-symbol-3",
-      "description": "Torch icon representing progress",
-      "imageUrl": "https://picsum.photos/seed/p3/200/200",
-      "imageHint": "torch symbol"
+      "description": "Symbol representing Indian farmers for Tamizh Desiya mandram",
+      "imageUrl": "https://picsum.photos/seed/farmer/200/200",
+      "imageHint": "farmer symbol"
     },
     {
       "id": "party-symbol-4",
-      "description": "Star icon representing unity",
-      "imageUrl": "https://picsum.photos/seed/p4/200/200",
-      "imageHint": "star symbol"
+      "description": "Symbol representing equality and justice for Vetri tamilar kazhagam",
+      "imageUrl": "https://picsum.photos/seed/equality/200/200",
+      "imageHint": "equality balance"
     }
   ]
 }
