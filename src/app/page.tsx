@@ -159,8 +159,8 @@ export default function VotingConsole() {
         {/* Display Panel */}
         <div className="mb-12 relative group">
           <div className="absolute -inset-1 bg-gradient-to-r from-primary/30 to-secondary/30 rounded-2xl blur opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
-          <div className="relative bg-black rounded-xl border-4 border-muted-foreground/30 p-8 shadow-2xl flex items-center justify-center min-h-[120px]">
-            <div className="lcd-display text-2xl md:text-3xl text-center font-mono animate-pulse-blue">
+          <div className="relative bg-black rounded-xl border-4 border-muted-foreground/30 p-10 shadow-2xl flex items-center justify-center min-h-[160px]">
+            <div className="lcd-display text-3xl md:text-4xl text-center font-mono animate-pulse-blue">
               {displayMessage}
             </div>
           </div>
