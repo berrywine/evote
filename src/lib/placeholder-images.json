@@ -2,27 +2,27 @@
   "placeholderImages": [
     {
       "id": "party-symbol-1",
-      "description": "Rising sun symbol representing the Dravidian Movement Party",
-      "imageUrl": "https://picsum.photos/seed/sunrise/200/200",
-      "imageHint": "sunrise symbol"
+      "description": "Vibrant red and orange sunrise over the sea representing the Dravidian Movement Party",
+      "imageUrl": "https://picsum.photos/seed/dmp-red-sunrise/400/300",
+      "imageHint": "red sunrise"
     },
     {
       "id": "party-symbol-2",
-      "description": "Two leaves symbol representing the Anna Dravidian Movement Party",
-      "imageUrl": "https://picsum.photos/seed/leaves/200/200",
-      "imageHint": "leaves icon"
+      "description": "Two green leaves symbol representing the Anna Dravidian Movement Party",
+      "imageUrl": "https://picsum.photos/seed/green-leaves/400/400",
+      "imageHint": "green leaves"
     },
     {
       "id": "party-symbol-3",
       "description": "Symbol representing Indian farmers for Tamizh Desiya mandram",
-      "imageUrl": "https://picsum.photos/seed/farmer/200/200",
-      "imageHint": "farmer symbol"
+      "imageUrl": "https://picsum.photos/seed/indian-farmer/400/400",
+      "imageHint": "indian farmer"
     },
     {
       "id": "party-symbol-4",
       "description": "Symbol representing equality and justice for Vetri tamilar kazhagam",
-      "imageUrl": "https://picsum.photos/seed/equality/200/200",
-      "imageHint": "equality balance"
+      "imageUrl": "https://picsum.photos/seed/justice-balance/400/400",
+      "imageHint": "justice balance"
     }
   ]
 }
