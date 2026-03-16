@@ -1,11 +1,12 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import { PartyCard } from '@/components/evm/PartyCard';
 import { playBeep } from '@/lib/audio-utils';
-import { saveVote, hasVotedInSession } from '@/lib/vote-store';
+import { saveVote, hasVotedInSession, resetSession } from '@/lib/vote-store';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ShieldCheck, Cpu, LayoutDashboard } from 'lucide-react';
+import { ShieldCheck, Cpu, LayoutDashboard, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { v4 as uuidv4 } from 'uuid';
@@ -50,6 +51,12 @@ export default function VotingConsole() {
     }, 3000);
   };
 
+  const handleResetSession = () => {
+    resetSession();
+    setVoted(false);
+    setDisplayMessage('Please select a party to vote');
+  };
+
   if (!isReady) return null;
 
   return (
@@ -65,12 +72,25 @@ export default function VotingConsole() {
               E-VOTE CONSOLE
             </h1>
           </div>
-          <Link href="/admin">
-            <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-primary">
-              <LayoutDashboard className="w-4 h-4" />
-              Admin Access
-            </Button>
-          </Link>
+          <div className="flex gap-2">
+            {voted && (
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={handleResetSession}
+                className="gap-2 border-primary/50 text-primary hover:bg-primary/10"
+              >
+                <RefreshCw className="w-4 h-4" />
+                Reset Machine
+              </Button>
+            )}
+            <Link href="/admin">
+              <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground hover:text-primary">
+                <LayoutDashboard className="w-4 h-4" />
+                Admin Access
+              </Button>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -107,19 +127,40 @@ export default function VotingConsole() {
           ))}
         </div>
 
+        {voted && (
+          <div className="mt-8 flex flex-col items-center gap-4 animate-in fade-in slide-in-from-bottom-4 duration-500">
+            <div className="p-4 bg-primary/10 border border-primary/20 rounded-xl text-center max-w-md">
+              <p className="text-sm font-medium text-primary">
+                The machine is currently locked to prevent double voting. 
+                A polling officer must reset the machine for the next voter.
+              </p>
+            </div>
+            <Button 
+              size="lg" 
+              onClick={handleResetSession}
+              className="gap-2 bg-primary text-primary-foreground font-bold shadow-xl hover:scale-105 transition-transform"
+            >
+              <RefreshCw className="w-5 h-5" />
+              Prepare for Next Voter
+            </Button>
+          </div>
+        )}
+
         {/* Security Banner */}
-        <div className="mt-16 bg-muted/30 border border-border/50 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
-          <div className="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 shrink-0">
-            <ShieldCheck className="w-6 h-6" />
+        {!voted && (
+          <div className="mt-16 bg-muted/30 border border-border/50 rounded-2xl p-6 flex flex-col md:flex-row items-center gap-6">
+            <div className="w-12 h-12 bg-green-500/10 rounded-full flex items-center justify-center text-green-500 shrink-0">
+              <ShieldCheck className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="font-bold text-lg mb-1">Encrypted Voting System</h4>
+              <p className="text-muted-foreground text-sm font-body">
+                This system uses military-grade encryption to ensure your vote is secure and anonymous.
+                Once cast, your vote cannot be altered or deleted.
+              </p>
+            </div>
           </div>
-          <div>
-            <h4 className="font-bold text-lg mb-1">Encrypted Voting System</h4>
-            <p className="text-muted-foreground text-sm font-body">
-              This system uses military-grade encryption to ensure your vote is secure and anonymous.
-              Once cast, your vote cannot be altered or deleted.
-            </p>
-          </div>
-        </div>
+        )}
       </main>
 
       <footer className="py-8 border-t border-border mt-12 bg-card/20 text-center">

@@ -28,6 +28,11 @@ export const clearVotes = () => {
   localStorage.removeItem(SESSION_VOTE_KEY);
 };
 
+export const resetSession = () => {
+  if (typeof window === 'undefined') return;
+  localStorage.removeItem(SESSION_VOTE_KEY);
+};
+
 export const hasVotedInSession = (): boolean => {
   if (typeof window === 'undefined') return false;
   return localStorage.getItem(SESSION_VOTE_KEY) === 'true';
